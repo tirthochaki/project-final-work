@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create or edit post | NeighbourNest</title>
+  <link rel="stylesheet" href="tirtho.css">
+  <script src="shared/data.js" defer></script>
+  <script src="shared/common.js" defer></script>
+  <script src="post-form.js" defer></script>
+</head>
+<body data-page="post-form" data-module="FULL">
+<div class="app-shell">
+  <p class="demo-notice">Interactive frontend demo · Sample data only</p>
+  <header class="topbar">
+    <a class="brand" href="feed.html">Neighbour<span>Nest</span></a>
+    <span class="community">Greenview Community</span>
+    <form class="header-search" action="search.php" method="get">
+      <input class="top-search" name="q" type="search" aria-label="Search community posts" placeholder="Search community posts">
+      <button class="btn small secondary" type="submit">Search</button>
+    </form>
+    <span class="user">Resident</span>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <nav aria-label="Main navigation">
+        <a class="nav-link active" href="feed.html" aria-current="page">Feed</a>
+        <a class="nav-link" href="help.html">Help &amp; sharing</a>
+        <a class="nav-link" href="events.html">Events</a>
+        <a class="nav-link" href="issues.html">Community Pulse</a>
+        <a class="nav-link" href="services.html">Local services</a>
+        <a class="nav-link" href="profile.html">Profile</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <span>Greenview, Dhaka</span>
+        <a href="index.html">Log out</a>
+        <a href="admin.html">Switch to admin demo</a>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="page-title">
+        <h1>Share with your neighbours</h1>
+        <p class="muted">Help, borrow and giveaway posts can be marked completed later.</p>
+      </header>
+      <section class="panel form-panel">
+        <form id="postForm" method="post" action="post-validation.php" novalidate>
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" name="category" aria-describedby="categoryError">
+              <option value="">Select category</option>
+              <option>Announcement</option>
+              <option>General</option>
+              <option>Help</option>
+              <option>Borrow</option>
+              <option>Giveaway</option>
+            </select>
+            <span class="error" id="categoryError" aria-live="polite"></span>
+          </div>
+          <div class="form-group">
+            <label for="title">Title</label>
+            <input id="title" name="title" type="text" placeholder="Give your post a clear title" aria-describedby="titleError">
+            <span class="error" id="titleError" aria-live="polite"></span>
+          </div>
+          <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" placeholder="What would you like to share?" aria-describedby="descriptionError"></textarea>
+            <span class="error" id="descriptionError" aria-live="polite"></span>
+          </div>
+          <div class="actions">
+            <button class="btn" type="submit">Publish post</button>
+            <a class="btn secondary" href="feed.html">Cancel</a>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+</div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
